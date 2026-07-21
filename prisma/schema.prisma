@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  INACTIVE
+  ARCHIVED
+}
+
+enum InventoryType {
+  PURCHASE
+  SALE
+  ADJUSTMENT
+  RETURN
+  CANCELLATION
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique
+  image     String?
+  icon      String?
+  isActive  Boolean   @default(true)
+  sortOrder Int       @default(0)
+  products  Product[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Product {
+  id                String                 @id @default(cuid())
+  name              String
+  slug              String                 @unique
+  sku               String                 @unique
+  shortDescription  String?
+  description       String?
+  mrp               Decimal                @db.Decimal(10,2)
+  price             Decimal                @db.Decimal(10,2)
+  costPrice         Decimal?               @db.Decimal(10,2)
+  stock             Int                    @default(0)
+  lowStockThreshold Int                    @default(10)
+  status            ProductStatus          @default(ACTIVE)
+  featured          Boolean                @default(false)
+  trending          Boolean                @default(false)
+  categoryId        String
+  category          Category               @relation(fields: [categoryId], references: [id])
+  images            ProductImage[]
+  inventory         InventoryTransaction[]
+  createdAt         DateTime               @default(now())
+  updatedAt         DateTime               @updatedAt
+
+  @@index([categoryId])
+  @@index([status])
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  url       String
+  alt       String?
+  sortOrder Int      @default(0)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@index([productId])
+}
+
+model InventoryTransaction {
+  id        String        @id @default(cuid())
+  type      InventoryType
+  quantity  Int
+  note      String?
+  productId String
+  product   Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime      @default(now())
+
+  @@index([productId])
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   @default("SUPER_ADMIN")
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

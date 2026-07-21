@@ -1,0 +1,1 @@
+export default function Orders(){return <div className="p-5 md:p-8"><h1 className="text-3xl font-black">Orders</h1><p className="text-slate-500">Order management is scaffolded for Phase 2 payment and checkout integration.</p><div className="card mt-7 p-10 text-center text-slate-500">No live orders yet. Razorpay and checkout will be connected in Phase 2.</div></div>}

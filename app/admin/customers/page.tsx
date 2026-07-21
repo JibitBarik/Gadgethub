@@ -1,0 +1,1 @@
+export default function Customers(){return <div className="p-5 md:p-8"><h1 className="text-3xl font-black">Customers</h1><p className="text-slate-500">Customer accounts will populate here after authentication and checkout are enabled.</p><div className="card mt-7 p-10 text-center text-slate-500">Customer database ready for Phase 2.</div></div>}

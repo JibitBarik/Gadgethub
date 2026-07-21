@@ -1,0 +1,2 @@
+import { categories } from "@/lib/data";
+export default function CategoriesAdmin(){return <div className="p-5 md:p-8"><h1 className="text-3xl font-black">Categories</h1><p className="text-slate-500">Organize your storefront catalogue.</p><div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{categories.map(c=><div className="card p-5" key={c.slug}><div className="text-3xl">{c.icon}</div><div className="mt-3 font-bold">{c.name}</div><div className="mt-1 text-sm text-slate-500">/{c.slug}</div></div>)}</div></div>}

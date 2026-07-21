@@ -1,0 +1,4 @@
+import Link from "next/link";
+import { Boxes, LayoutDashboard, Package, Settings, ShoppingBag, Tags, Users } from "lucide-react";
+const links=[[LayoutDashboard,"Dashboard","/admin"],[Package,"Products","/admin/products"],[Tags,"Categories","/admin/categories"],[Boxes,"Inventory","/admin/inventory"],[ShoppingBag,"Orders","/admin/orders"],[Users,"Customers","/admin/customers"],[Settings,"Settings","/admin/settings"]];
+export function AdminSidebar(){return <aside className="hidden min-h-screen w-64 border-r bg-slate-950 p-5 text-white lg:block"><div className="mb-9 text-2xl font-black">Gadget<span className="text-cyan-400">Hub</span><div className="text-xs font-medium text-slate-400">ADMIN PANEL</div></div><nav className="space-y-2">{links.map(([Icon,label,href]:any)=><Link key={href} href={href} className="flex items-center gap-3 rounded-xl px-3 py-3 text-slate-300 hover:bg-white/10 hover:text-white"><Icon className="h-5 w-5"/>{label}</Link>)}</nav></aside>}
